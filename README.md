@@ -272,9 +272,36 @@ Für Version 3 sind zusätzlich Bestückungsplätze für das ProCon.cl-Chlormodu
 
 ### Vorschau auf Version 3
 
-So sieht der aktuelle Entwurf der Trägerplatine als 3D-Modell aus. Grundlage ist der PCB-Stand V34.2 vom 2. Dezember 2026.
+Es geht weiter! Die Trägerplatine hat inzwischen den Stand **V34.2 T4D** erreicht. Links bekommt die Chlormessung ihren Platz, rechts die Auswertung für die Wasserfühler. Genau so mag ich es: möglichst wenig Kabel und trotzdem alles gut erreichbar.
 
-![3D-Ansicht der aktuellen Poolwerk-Trägerplatine V34.2 als Vorschau auf Version 3](bilder/poolwerk-v3-pcb-3d-vorschau.jpg)
+![3D-Vorschau der Poolwerk-Trägerplatine V34.2 T4D mit beiden Steckmodulen](bilder/poolwerk-v34-2-t4d-mit-steckmodulen.jpg)
+
+*3D-Montagevorschau aus den KiCad-Konstruktionen. Die neuen Module befinden sich noch im Aufbau und Test.*
+
+<details>
+<summary>Trägerplatine ohne die beiden neuen Steckmodule und vorheriger Entwurf</summary>
+
+![Poolwerk V34.2 T4D ohne die neuen Steckmodule](bilder/poolwerk-v34-2-t4d.jpg)
+
+![Vorheriger PCB-Stand V34.2 vom 2. Dezember 2026](bilder/poolwerk-v3-pcb-3d-vorschau.jpg)
+
+</details>
+
+### Zwei kleine Platinen, zwei wichtige Aufgaben
+
+**Eigenbau-Chlormodul V0.6 – Chlor messen statt raten**
+
+Das kleine Steckmodul ist mein Eigenbau für die Messung des freien Chlors. Es ist dafür gedacht, das Signal der Chlorsonde für Poolwerk aufzubereiten. Mit den beiden Trimmern lässt sich die Messschaltung abgleichen. Steckt direkt auf der Trägerplatine – wieder ein paar Kabel weniger.
+
+![3D-Ansicht des eigenen Poolwerk-Chlormoduls V0.6](bilder/poolwerk-chlormodul-v06.jpg)
+
+**Wasserfühler-Modul – Wasser gehört in den Pool, nicht in den Keller!**
+
+Da meine ganze Pooltechnik im Keller steht, ist mir dieses kleine Modul besonders wichtig. Zwei Wasserfühler lassen sich getrennt auswerten und in ihrer Empfindlichkeit einstellen. Poolwerk soll bei einem Wasseralarm die dafür eingerichteten Ventile schließen und die zusätzliche Pumpe einschalten. Die regelmäßige Umpolung am Fühler soll außerdem die Korrosion an den Kontakten reduzieren.
+
+![3D-Ansicht des Poolwerk-Wasserfühler-Steckmoduls V34.2](bilder/poolwerk-wasserfuehler-steckmodul.jpg)
+
+Beide Bilder sind direkt aus den Platinenkonstruktionen gerendert. Jetzt fehlt nur noch das Löten und Testen am echten Aufbau.
 
 ## Projektstand und Anleitung
 
