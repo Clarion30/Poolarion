@@ -1,8 +1,10 @@
-# Poolwerk – meine Poolsteuerung
+# Poolarion – meine Poolsteuerung
 
-![Poolwerk-Logo](bilder/poolwerk-logo.png)
+> **Neuer Projektname:** Das bisher als Poolwerk geführte Projekt heißt jetzt Poolarion. Die Umbenennung erfolgt vorsorglich aus markenrechtlichen Gründen, um Verwechslungen mit bestehenden Anbietern zu vermeiden. Die Technik und die bestehenden Hardwareversionen bleiben unverändert. Ältere Fotos, Platinen und Dateinamen können noch die frühere Bezeichnung tragen.
 
-Ich möchte euch hier meine Poolsteuerung vorstellen. Poolwerk läuft bei mir zu Hause und ist entstanden, weil mir bei meiner bisherigen ProCon.IP die Analogregeln und Eingänge nicht mehr gereicht haben. Ich brauchte vor allem mehr Anschlüsse für die Belimos und deren Endschalter.
+![Poolarion-Logo](bilder/poolarion-logo.svg)
+
+Ich möchte euch hier meine Poolsteuerung vorstellen. Poolarion läuft bei mir zu Hause und ist entstanden, weil mir bei meiner bisherigen ProCon.IP die Analogregeln und Eingänge nicht mehr gereicht haben. Ich brauchte vor allem mehr Anschlüsse für die Belimos und deren Endschalter.
 
 Meine komplette Pooltechnik steht im Keller. Dass mir bei einem Defekt das Poolwasser in den Keller läuft, ist dabei meine größte Sorge. Deshalb gehören Wassersensoren, das Schließen der Ventile und eine zusätzliche Pumpe von Anfang an dazu.
 
@@ -12,17 +14,17 @@ Die Steuerung läuft schon am Pool, fertig bin ich mit dem Projekt aber noch nic
 
 ## Steuerung und Home Assistant
 
-Poolwerk läuft eigenständig auf einem ESP32-S3. Die Software nutzt ESPHome mit ESP-IDF, die Poolregelung und die Abläufe laufen direkt auf dem Chip. Wenn Home Assistant ausfällt oder ausgeschaltet wird, arbeitet die Steuerung weiter.
+Poolarion läuft eigenständig auf einem ESP32-S3. Die Software nutzt ESPHome mit ESP-IDF, die Poolregelung und die Abläufe laufen direkt auf dem Chip. Wenn Home Assistant ausfällt oder ausgeschaltet wird, arbeitet die Steuerung weiter.
 
 Ich kann alles über das Webportal im eigenen Netzwerk oder an den beiden Displays mit Drehknopf bedienen. Internet wird dafür nicht gebraucht. Home Assistant nutze ich zusätzlich für die Anzeige und Bedienung im Haus. Nur Funktionen, die von außen kommen, etwa eine externe PV-Freigabe, brauchen auch diese Verbindung.
 
 Die Verarbeitung findet vor Ort statt. Konkrete Reaktionszeiten habe ich bisher nicht gemessen.
 
-![Poolwerk-Webportal](bilder/webportal.png)
+![Poolarion-Webportal](bilder/webportal.png)
 
 ## Funktionen
 
-Man kann erst einmal mit der Filterpumpe anfangen und später erweitern. Je nach angeschlossener Technik kann Poolwerk Folgendes übernehmen:
+Man kann erst einmal mit der Filterpumpe anfangen und später erweitern. Je nach angeschlossener Technik kann Poolarion Folgendes übernehmen:
 
 - Filterpumpe mit Wochenprogramm und optionalen Drehzahlstufen
 - Ventile mit Belimo-Antrieben und Endlagenrückmeldung
@@ -33,17 +35,17 @@ Man kann erst einmal mit der Filterpumpe anfangen und später erweitern. Je nach
 - Wasserstand, automatische Frischwassernachfüllung und Wasseralarm
 - Messverläufe, Diagnose, Kalibrierung und Sicherung der Einstellungen
 
-Was nicht vorhanden ist, lässt sich in den Einstellungen abschalten. Poolwerk läuft also auch ohne Belimos, mit von Hand eingestellten Ventilen. Flüssigchlor, Elektrolyse, pH-Minus und pH-Plus werden passend zur Anlage eingerichtet.
+Was nicht vorhanden ist, lässt sich in den Einstellungen abschalten. Poolarion läuft also auch ohne Belimos, mit von Hand eingestellten Ventilen. Flüssigchlor, Elektrolyse, pH-Minus und pH-Plus werden passend zur Anlage eingerichtet.
 
 ## Filterpumpe, Ventile und Wasseralarm
 
 Die Filterpumpe hat ein Wochenprogramm mit bis zu 16 Zeitfenstern pro Tag. Weitere Pumpenstufen sind optional. Ob tatsächlich Wasser fließt, wird über den Hauptdurchfluss geprüft; Filterdruck und Messzellendurchfluss ergänzen die Überwachung.
 
-Bei meinen Ventilen melden Endschalter die offene und geschlossene Stellung zurück. Ohne Endschalter kann Poolwerk mit einer eingestellten Fahrzeit arbeiten. Dann wird die Stellung allerdings nur angenommen. Die Rückspülfunktion unterstützt den Ablauf; den Filterkopf stelle ich in meinem Aufbau weiterhin von Hand um.
+Bei meinen Ventilen melden Endschalter die offene und geschlossene Stellung zurück. Ohne Endschalter kann Poolarion mit einer eingestellten Fahrzeit arbeiten. Dann wird die Stellung allerdings nur angenommen. Die Rückspülfunktion unterstützt den Ablauf; den Filterkopf stelle ich in meinem Aufbau weiterhin von Hand um.
 
 Die Frischwassernachfüllung läuft bei mir inzwischen ebenfalls. Eingestellt wird sie im Webportal unter „Wasserstand und Frischwasser“.
 
-Bei Wasser im Keller schaltet der Sensor die zusätzliche Pumpe ein und später wieder aus. Poolwerk lässt gleichzeitig die dafür eingerichteten Ventile zufahren und prüft die Endschalter. Das ist mir bei der Anlage im Keller besonders wichtig.
+Bei Wasser im Keller schaltet der Sensor die zusätzliche Pumpe ein und später wieder aus. Poolarion lässt gleichzeitig die dafür eingerichteten Ventile zufahren und prüft die Endschalter. Das ist mir bei der Anlage im Keller besonders wichtig.
 
 ![Pooltechnik mit Ventilen und Messzelle](bilder/technikraum-uebersicht.jpg)
 
@@ -73,7 +75,7 @@ Bei Wasser im Keller schaltet der Sensor die zusätzliche Pumpe ein und später 
 
 ## Wasserpflege
 
-Für die automatische Chlorzugabe wird der Redoxbedarf ausgewertet. Die separate Chlormessung begrenzt zusätzlich die Zugabe. Je nach Ausstattung steuert Poolwerk dafür eine Flüssigchlorpumpe oder eine Elektrolyse an. Bei mir arbeitet eine Zodiac LM2-40 mit Stromüberwachung und automatischer Umpolung.
+Für die automatische Chlorzugabe wird der Redoxbedarf ausgewertet. Die separate Chlormessung begrenzt zusätzlich die Zugabe. Je nach Ausstattung steuert Poolarion dafür eine Flüssigchlorpumpe oder eine Elektrolyse an. Bei mir arbeitet eine Zodiac LM2-40 mit Stromüberwachung und automatischer Umpolung.
 
 Für pH-Minus stelle ich Sollwert, Förderleistung, Dosierpausen und Mengengrenzen ein. pH-Plus kann man bei Bedarf dazunehmen.
 
@@ -122,9 +124,9 @@ Bei der Chlormessung hatte ich anfangs das Problem, dass die Anzeige bei stillst
 
 Belimos, Dosierpumpen und der Umschalter der Elektrolyse arbeiten bei mir mit 24 V. Die Elektronik bekommt je nach Modul die passenden niedrigeren Spannungen.
 
-230-V-Verbraucher werden über separate Schütze im Verteiler geschaltet. Poolwerk steuert deren 24-V-Spulen an; die Leistungskontakte übernehmen die Netzspannung.
+230-V-Verbraucher werden über separate Schütze im Verteiler geschaltet. Poolarion steuert deren 24-V-Spulen an; die Leistungskontakte übernehmen die Netzspannung.
 
-Bei der externen Drehzahlsteuerung der Filterpumpe kommt außerdem ein PhotoMOS zum Einsatz. Er verbindet den gemeinsamen Signal-GND erst, wenn Poolwerk ihn aktiv einschaltet. Fällt die Versorgung der Steuerung aus, öffnet dieser Signalweg wieder. Das ist eine Freigabe für die Steuersignale, keine Abschaltung der Netzversorgung. Wie die Pumpe ohne diese Signale reagiert, hängt von ihrer Einstellung ab.
+Bei der externen Drehzahlsteuerung der Filterpumpe kommt außerdem ein PhotoMOS zum Einsatz. Er verbindet den gemeinsamen Signal-GND erst, wenn Poolarion ihn aktiv einschaltet. Fällt die Versorgung der Steuerung aus, öffnet dieser Signalweg wieder. Das ist eine Freigabe für die Steuersignale, keine Abschaltung der Netzversorgung. Wie die Pumpe ohne diese Signale reagiert, hängt von ihrer Einstellung ab.
 
 <details>
 <summary>PhotoMOS-Auswahl und Ventilrückmeldungen im Webportal ansehen</summary>
@@ -143,7 +145,7 @@ Die Pumpe ist ausgelitert, die Fördermenge also am fertigen Aufbau gemessen. Am
 
 Direkt am Gehäuse bediene ich die Menüs mit dem Drehknopf und lese die Werte auf den beiden Displays ab. Im Webportal finde ich die Einstellungen für Pumpe, Wasserpflege und die anderen Bereiche. Kalibrieren und Einstellungen sichern geht dort ebenfalls.
 
-<img src="bilder/gehaeusefront-aktuell.jpg" alt="Poolwerk mit zwei Displays und Drehknopf" width="650">
+<img src="bilder/gehaeusefront-aktuell.jpg" alt="Poolarion mit zwei Displays und Drehknopf" width="650">
 
 <details>
 <summary>Bedienmenü und Störungsanzeige ansehen</summary>
@@ -189,7 +191,7 @@ So sieht die zusätzliche Anzeige bei mir in Home Assistant aus:
 <details>
 <summary>Mein Home-Assistant-Dashboard</summary>
 
-<img src="bilder/home-assistant.png" alt="Poolwerk in Home Assistant" width="650">
+<img src="bilder/home-assistant.png" alt="Poolarion in Home Assistant" width="650">
 
 </details>
 
@@ -249,24 +251,24 @@ So sah der frühere Aufbau aus. Die Verkabelung ist noch etwas wild, weil ich im
 <details>
 <summary>Einbau der Steuerung im Technikraum</summary>
 
-![Poolwerk-Steuerung neben der Elektroverteilung](bilder/steuerung-technikraum.jpg)
+![Poolarion-Steuerung neben der Elektroverteilung](bilder/steuerung-technikraum.jpg)
 
 </details>
 
 Hier war die erste Trägerplatine noch beim Bestücken. Die Module werden aufgesteckt, damit ich weniger einzeln verkabeln muss.
 
-![Poolwerk-Trägerplatine beim Bestücken auf dem Arbeitstisch](bilder/poolwerk-traegerplatine-bestueckung.jpg)
+![Poolarion-Trägerplatine beim Bestücken auf dem Arbeitstisch](bilder/poolwerk-traegerplatine-bestueckung.jpg)
 
 <details>
 <summary>Die vorherige Planung in Fusion</summary>
 
-![Planung der Poolwerk-Trägerplatine in Fusion](bilder/poolwerk-v2-traegerplatine-vorbereitung.png)
+![Planung der Poolarion-Trägerplatine in Fusion](bilder/poolwerk-v2-traegerplatine-vorbereitung.png)
 
 </details>
 
 Inzwischen ist die Trägerplatine im Gehäuse eingebaut. So sieht der Aufbau jetzt mit den aufgesteckten Modulen und angeschlossenen Kabeln aus:
 
-![Poolwerk-Trägerplatine mit Modulen und Verkabelung im geöffneten Gehäuse](bilder/poolwerk-traegerplatine-eingebaut.jpg)
+![Poolarion-Trägerplatine mit Modulen und Verkabelung im geöffneten Gehäuse](bilder/poolwerk-traegerplatine-eingebaut.jpg)
 
 Für Version 3 sind zusätzlich Bestückungsplätze für das ProCon.cl-Chlormodul und das Eigenbau-Chlormodul geplant. Auch die Auswertung für Wasserfühler kommt auf die Platine. Die Empfindlichkeit lässt sich dort einstellen. Die Spannung am Fühler wird regelmäßig umgepolt, um Korrosion an den Fühlerkontakten zu verringern.
 
@@ -274,14 +276,14 @@ Für Version 3 sind zusätzlich Bestückungsplätze für das ProCon.cl-Chlormodu
 
 Es geht weiter! Die Trägerplatine hat inzwischen den Stand **V34.2 T4D** erreicht. Links bekommt die Chlormessung ihren Platz, rechts die Auswertung für die Wasserfühler. Genau so mag ich es: möglichst wenig Kabel und trotzdem alles gut erreichbar.
 
-![3D-Vorschau der Poolwerk-Trägerplatine V34.2 T4D mit beiden Steckmodulen](bilder/poolwerk-v34-2-t4d-mit-steckmodulen.jpg)
+![3D-Vorschau der Poolarion-Trägerplatine V34.2 T4D mit beiden Steckmodulen](bilder/poolwerk-v34-2-t4d-mit-steckmodulen.jpg)
 
 *3D-Montagevorschau aus den KiCad-Konstruktionen. Die neuen Module befinden sich noch im Aufbau und Test.*
 
 <details>
 <summary>Trägerplatine ohne die beiden neuen Steckmodule und vorheriger Entwurf</summary>
 
-![Poolwerk V34.2 T4D ohne die neuen Steckmodule](bilder/poolwerk-v34-2-t4d.jpg)
+![Poolarion V34.2 T4D ohne die neuen Steckmodule](bilder/poolwerk-v34-2-t4d.jpg)
 
 ![Vorheriger PCB-Stand V34.2 vom 2. Dezember 2026](bilder/poolwerk-v3-pcb-3d-vorschau.jpg)
 
@@ -291,21 +293,21 @@ Es geht weiter! Die Trägerplatine hat inzwischen den Stand **V34.2 T4D** erreic
 
 **Eigenbau-Chlormodul V0.6 – Chlor messen statt raten**
 
-Das kleine Steckmodul ist mein Eigenbau für die Messung des freien Chlors. Es ist dafür gedacht, das Signal der Chlorsonde für Poolwerk aufzubereiten. Mit den beiden Trimmern lässt sich die Messschaltung abgleichen. Steckt direkt auf der Trägerplatine – wieder ein paar Kabel weniger.
+Das kleine Steckmodul ist mein Eigenbau für die Messung des freien Chlors. Es ist dafür gedacht, das Signal der Chlorsonde für Poolarion aufzubereiten. Mit den beiden Trimmern lässt sich die Messschaltung abgleichen. Steckt direkt auf der Trägerplatine – wieder ein paar Kabel weniger.
 
-![3D-Ansicht des eigenen Poolwerk-Chlormoduls V0.6](bilder/poolwerk-chlormodul-v06.jpg)
+![3D-Ansicht des eigenen Poolarion-Chlormoduls V0.6](bilder/poolwerk-chlormodul-v06.jpg)
 
 **Wasserfühler-Modul – Wasser gehört in den Pool, nicht in den Keller!**
 
-Da meine ganze Pooltechnik im Keller steht, ist mir dieses kleine Modul besonders wichtig. Zwei Wasserfühler lassen sich getrennt auswerten und in ihrer Empfindlichkeit einstellen. Poolwerk soll bei einem Wasseralarm die dafür eingerichteten Ventile schließen und die zusätzliche Pumpe einschalten. Die regelmäßige Umpolung am Fühler soll außerdem die Korrosion an den Kontakten reduzieren.
+Da meine ganze Pooltechnik im Keller steht, ist mir dieses kleine Modul besonders wichtig. Zwei Wasserfühler lassen sich getrennt auswerten und in ihrer Empfindlichkeit einstellen. Poolarion soll bei einem Wasseralarm die dafür eingerichteten Ventile schließen und die zusätzliche Pumpe einschalten. Die regelmäßige Umpolung am Fühler soll außerdem die Korrosion an den Kontakten reduzieren.
 
-![3D-Ansicht des Poolwerk-Wasserfühler-Steckmoduls V34.2](bilder/poolwerk-wasserfuehler-steckmodul.jpg)
+![3D-Ansicht des Poolarion-Wasserfühler-Steckmoduls V34.2](bilder/poolwerk-wasserfuehler-steckmodul.jpg)
 
 Beide Bilder sind direkt aus den Platinenkonstruktionen gerendert. Jetzt fehlt nur noch das Löten und Testen am echten Aufbau.
 
 ## Projektstand und Anleitung
 
-Bisher läuft Poolwerk an meinem eigenen Pool. Später sollen im kleinen Kreis noch weitere Pools dazukommen.
+Bisher läuft Poolarion an meinem eigenen Pool. Später sollen im kleinen Kreis noch weitere Pools dazukommen.
 
 Auf GitHub zeige ich erst einmal den Aufbau und die Funktionen. Die Firmware und die vollständigen CAD-Dateien sind hier nicht enthalten. Manche Fotos und Screenshots stammen noch aus älteren Entwicklungsständen.
 
